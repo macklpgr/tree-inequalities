@@ -1,0 +1,5 @@
+Companions: 1 valid ordering among 720 permutations.
+Moment expansion: 11 rooted branch lists, 1099 labelled hosts, 12089 identities.
+Odd-moment decoder: 340 tuples including repeated slots.
+Weighted example: 257 vertices, 248 steps, 2 terminals, 6 looped vertices, 518 directed reversal checks.
+Bipartite lift: 36 vertices, 874 increasing tree encodings.

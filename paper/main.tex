@@ -1,0 +1,797 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,fancyhdr,xcolor,tikz}
+\usepackage[unicode=true,colorlinks=true,bookmarksopen=true]{hyperref}
+\definecolor{coal}{HTML}{242424}
+\definecolor{slate}{HTML}{494949}
+\hypersetup{
+ pdftitle={Linear inequalities in tree densities},
+ pdfauthor={Mack Grenfell},
+ pdfsubject={Developed and written with OpenAI Codex under Mack Grenfell's direction. No human mathematical review or peer review.},
+ pdfkeywords={homomorphism densities, trees, convex cones, undecidability},
+ linkcolor=coal,citecolor=coal,urlcolor=coal}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\color{slate}\small\itshape Linear inequalities in tree densities}
+\fancyhead[R]{\color{slate}\small\thepage}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-14pt plus -3pt minus -2pt}%
+ {6pt plus 1pt}{\large\bfseries\color{coal}}}
+\makeatother
+\newtheoremstyle{paper}{8pt}{8pt}{\itshape}{}{\color{coal}\bfseries}{.}{.5em}{}
+\theoremstyle{paper}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\topic}[1]{\par\medskip\noindent{\color{coal}\bfseries #1.}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\err}{\mathcal E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\DeclareMathOperator{\cone}{cone}
+\DeclareMathOperator{\ri}{ri}
+\DeclareMathOperator{\cl}{cl}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.2em}
+\widowpenalty=10000 \clubpenalty=10000
+\raggedbottom
+\begin{document}
+\thispagestyle{first}
+\begingroup\setlength{\parindent}{0pt}
+{\fontsize{23}{27}\selectfont\bfseries Linear inequalities in tree densities\par}
+\vspace{9pt}
+{\large Mack Grenfell\hfill{\normalsize 31 December 2026}\par}
+\vspace{12pt}
+\small\textbf{Abstract.}
+Fix a finite list of trees and ask which linear combinations of their
+homomorphism densities are nonnegative on every finite graph. For trees
+of equal size and diameter at most three, a univariate polynomial test
+decides the question. At diameter four, one fixed list suffices for a
+co-r.e.-complete problem. More generally, in each output dimension a
+fixed list realizes every computably enumerable system of rational
+homogeneous linear inequalities by a linear substitution in the
+coefficients. Bipartite hosts suffice throughout. The construction
+reads integers from ratios of neighbouring degrees. A change of measure
+along edges controls the cost of errors even when the integers are
+unbounded.\par
+\endgroup
+
+\section{What can a fixed list of trees express?}
+All graphs are finite, simple and undirected. A host $G$ has at least one
+vertex. Write $t(T,G)=\hom(T,G)/|V(G)|^{|V(T)|}$ for the probability
+that a uniform random map from $V(T)$ to $V(G)$ preserves edges. For
+a list $\TT$ write $t_\TT(G)=(t(T,G))_{T\in\TT}$. We use $\cone$ for
+finite nonnegative real combinations, including zero, and $\ri$ for
+relative interior. A set is computably enumerable (c.e.) if some
+program lists it, with repetitions and arbitrary delays allowed.
+
+\begin{theorem}\label{main}
+For each $r\ge1$ there is an effective finite list $\TT$ of trees
+with the same number of edges and diameter at most four such that,
+as $A$ varies over rational matrices with $r$ rows and $|\TT|$ columns,
+the cones
+\begin{equation}\label{closed}
+ \cl\cone\{A\,t_\TT(G):G\text{ a host}\}
+\end{equation}
+are precisely $C=\cl\cone D$ for c.e.\ sets $D\subseteq\Q^r$.
+Given an enumerator of $D$ and $\dim C$, one can compute $A$ so that
+\begin{equation}\label{finite}
+ \cone\{A\,t_\TT(G):G\text{ a host}\}=\{0\}\cup\ri C .
+\end{equation}
+Every rational nonzero vector in $\ri C$ then lies on the ray of
+a single host. All assertions hold simultaneously for all hosts and
+for bipartite hosts, and for counts in place of densities.
+\end{theorem}
+
+In particular, for any c.e.\ $D$ we can compute $A$ from the enumerator
+alone so that for every $\lambda\in\R^r$
+\begin{equation}\label{weights}
+ \lambda^{\mathsf T} A\,t_\TT(G)\ge0\ \text{for all }G
+ \quad\Longleftrightarrow\quad
+ \lambda\ge0\ \text{and }\lambda\cdot v\ge0\ \text{for all }v\in D .
+\end{equation}
+Indeed, add the coordinate vectors to $D$ before applying
+Theorem~\ref{main}. Conversely, listing hosts enumerates the rational
+constraints of any such test. The fixed trees depend only on $r$.
+No practical size bound is intended.
+
+\section{The diameter threshold and related results}\label{scope}
+\begin{corollary}\label{halting}
+There are three fixed integral linear combinations $F_0,F_1,F_2$
+of densities of equal-size trees of diameter at most four for which
+deciding, on input $n\ge1$, whether
+\[
+                  F_0(G)+nF_1(G)+n^2F_2(G)\ge0
+                  \quad\text{for every }G
+\]
+is co-r.e.-complete under computable many-one reductions. The result
+persists for bipartite hosts and for counts.
+\end{corollary}
+\begin{proof}
+Take a c.e.-complete halting set $H$ of positive indices. In
+\eqref{weights} enumerate $(4m^2-1,-8m,4)$ for $m\in H$. Its pairing
+with $(1,n,n^2)$ is $4(m-n)^2-1$, negative exactly when $m=n$.
+Clear a common positive denominator in $A$. A failing host is a
+finite certificate that can be found by enumeration.
+\end{proof}
+
+\begin{proposition}\label{small}
+For rational linear combinations of densities of trees with a common
+edge count and diameter at most three, validity is decidable. Complete
+bipartite graphs detect every failure.
+\end{proposition}
+\begin{proof}
+The case of zero edges is constant. Otherwise write each tree as an edge
+with $i,j$ leaves attached to its two ends. With $d(x)=\deg_G(x)/|V(G)|$,
+the combination is the average over uniform ordered vertex pairs of
+\[
+      \one_{xy\in E(G)} f(d(x),d(y)),
+\]
+where $f$ is the same combination of
+$(X^iY^j+X^jY^i)/2$. Homogeneity reduces the test to $f(z,1)\ge0$
+for $z>0$, decidable by real root isolation. If negativity occurs,
+it occurs at a positive rational $a/b$, and $K_{a,b}$ gives a negative
+average by symmetry and homogeneity.
+\end{proof}
+
+\topic{Comparison with other problems}
+Hatami and Norine \cite[Theorem 2.12]{hn} proved undecidability of
+linear density inequalities for unrestricted input graphs.
+For two trees of the same positive size the comparison
+$t(T,G)\ge t(U,G)$ is decidable. The denominators cancel, and
+Kopparty and Rossman's linear program \cite[Theorem 3.3]{kr} computes
+the homomorphism domination exponent since trees are chordal and
+series-parallel. The three $F_i$ in Corollary~\ref{halting} are sums,
+with no bound of three on the number of trees.
+
+Chen \cite[Theorem 3]{queries} obtains undecidability for two varying
+connected graphs of equal order and size, diameter two and bounded
+tree-depth, and for monomial comparisons on four fixed graphs.
+His closed-image theorem \cite[Theorem 1]{images} classifies linear
+images after closure for entropy and rank cones. Theorem~\ref{main}
+gives the same class of closed cones from ordinary tree densities
+by a direct Diophantine construction. We do not require either
+of Chen's theorems or assert exact realization of boundary rays.
+
+The bipartite result in \cite{bip} classifies weights in products
+of densities by taking logarithms of ratios to a reference density.
+There the patterns depend on the enumeration and regular bipartite
+hosts detect all failures. Here we vary coefficients of a sum on a
+fixed list. In fact if $G$ is regular of normalized degree $d$, every
+tree with $E$ edges has density $d^E$, by successively summing over
+leaves. Regular hosts could give only one direction here.
+
+\section{Encoding integers without ordering the variables}\label{code}
+For most of the proof we include the coordinate vectors in $D$.
+Put $C=\cl\cone D$ and
+\[
+ \Lambda=\{\lambda:\lambda\cdot v\ge0\ (v\in C),\
+                         \lambda\cdot\one=1\},
+\]
+where $\one$ is the vector of ones. Then $\Lambda$ lies in the
+probability simplex and represents every nonzero dual ray.
+If $\Lambda$ is empty then $C=\R^r$. We never need to compute $\Lambda$.
+
+Clear positive denominators of the listed vectors and enumerate all
+positive integer multiples of the results. Denote this new list by $L$.
+Write $e(u)$ for the elementary symmetric functions of $u_1,\ldots,u_s$.
+
+\begin{lemma}\label{arith}
+There are effective positive integers $s,b$ depending only on $r$
+and a computable symmetric vector polynomial $g(u)=h(e(u))$ over
+$\Q$, of degree bounded in terms of $r$, with the following properties.
+For $u_i$ reciprocals of positive integers,
+\begin{equation}\label{margin}
+            \lambda\cdot g(u)\ge (u_1\cdots u_s)^b
+                       \qquad(\lambda\in\Lambda).
+\end{equation}
+For each $v\in L$ there are arbitrarily small, pairwise distinct
+positive reciprocals $u_i$ at which
+$g(u)=(u_1\cdots u_s)^b(\one+c_v v)$ with $c_v\ge1$.
+\end{lemma}
+\begin{proof}
+Apply the Davis--Putnam--Robinson--Matiyasevich theorem \cite{mat}
+to the single c.e.\ relation that program $p$ lists a given vector,
+using the transformation to $L$ above. We obtain a fixed polynomial
+$Q(p,X)$ with integer coefficients whose integer zeros for the given
+$p$ project onto $L$ in designated coordinates $v$ of $X$.
+Indeed one may encode signed outputs by differences of natural
+numbers, impose those differences as equations, replace natural
+witnesses by sums of four integer squares and sum squared errors.
+Using the universal relation keeps the number of variables and
+degrees independent of $p$.
+
+Substitute $n_{3j}-n_{3j-1}-n_{3j-2}$ for each $X_j$, using $m$
+variables $n_i$ in all. Add $m$ companions, put $s=2m$, and set
+\[
+ R=Q^2+\sum_{i=1}^m(n_{m+i}-P_i n_i-1)^2,\qquad P_i=10^{m+i+2}.
+\]
+For $\sigma$ permuting the $s$ positions, subscript by $\sigma$
+to indicate permutation of the arguments. Form the symmetric polynomial
+\[
+ B(n)=\one+\sum_\sigma
+ \big[(1+\norm{v_\sigma}^2) R_\sigma^2\one+v_\sigma\big]
+               \prod_{\tau\ne\sigma}R_\tau^2 .
+\]
+On integer inputs each bracket has nonnegative pairing with $\lambda$.
+When $R_\sigma\ne0$ it is coordinatewise positive by integrality,
+and otherwise $v_\sigma\in L$.
+
+Fix a witness $X$. For arbitrarily large integers $M$ choose all primary
+entries distinct in $[M,4M]$. For each triple choose the two subtracted
+entries in $[M,3M/2]$ and determine the third by the equation for
+$X_j$. For large $M$ this puts the third in $[M,4M]$. Coincidences
+exclude only finitely many lines in a growing square. Set the companions
+by their equations. Their intervals $[P_iM+1,4P_iM+1]$ are disjoint.
+The ratio of any two companions is below $P_1$, so a pair $b'=P_i a+1$
+must start at a primary and end in interval $i$. Its endpoint then
+determines its start. Thus exactly one permutation solves all equations,
+and $B=\one+c_vv$ with $c_v$ a positive integer.
+
+Finally take $b$ at least one and at least every individual variable
+degree in the formal $B$, and set
+$g(u)=(\prod_i u_i)^b B(1/u_1,\ldots,1/u_s)$.
+The fundamental theorem of symmetric polynomials gives $h$ effectively,
+with a degree bound independent of $p$.
+\end{proof}
+
+\section{What a tree of radius two can measure}\label{moments}
+Work on a finite set with probabilities $\pi_x>0$ and symmetric
+weights $0\le W_{xy}\le1$, allowing diagonal entries. The density of
+a graph is the expectation of the product of its edge weights under
+independent samples from $\pi$. Adjacency matrices with the uniform
+law give the original densities. Write
+\[
+ d_x=\sum_y W_{xy}\pi_y,\qquad
+ p_{xy}=W_{xy}\pi_y/d_x,\qquad
+ \mu_x=\sum_{y:p_{xy}>0} p_{xy}\,\delta_{d_y/d_x}.
+\]
+We omit vertices of degree zero from formulas involving ratios.
+Let $m_j=m_j(\mu)=\int t^j\,d\mu(t)$, with $m_0=1$. For an integer
+$E\ge1$ put $\nu_x=\pi_xd_x^E$ and use $\int f\,d\nu$ for
+$\sum_x\nu_x f(x)$.
+
+\begin{lemma}\label{tree}
+Give $m_j$ weight $j+1$ for $j\ge1$. If a rational polynomial $F$
+in the moments has weighted degree at most $E$, then
+$\int F(\mu_x)\,d\nu(x)$ is an effective rational linear combination
+of densities of trees with $E$ edges and diameter at most four.
+Moreover, for an edge of ratio $t=d_y/d_x$,
+\begin{equation}\label{reverse}
+                     \nu_y p_{yx}=t^{E-1}\nu_x p_{xy}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For each factor $m_j$ in a monomial use
+\[
+       d_x^{j+1} m_j(\mu_x)=\sum_y W_{xy}\pi_y d_y^j .
+\]
+The right side attaches a new neighbour to the root $x$ and $j$ leaves
+to that neighbour. Attach the unused powers of $d_x$ as leaves at $x$.
+The resulting tree contributes zero at isolated roots, also for the
+constant monomial. For \eqref{reverse} use symmetry of
+$\pi_xd_x p_{xy}$.
+\end{proof}
+
+The two uses of $E$ will be compatible. A high power of $d_x$ clears
+the denominators in the moments. It also makes it inexpensive, in
+measure $\nu$, to trace an error backwards along edges of increasing
+degree. Our aim is to use one vertex to record all the $u_i$ and
+a separate path for each $i$ to check that $1/u_i$ is an integer.
+Only the local tests, never the lengths of the paths, enter the tree
+list.
+
+\section{Recovering the variables from moments}\label{decode}
+Put $d_0=1/20$, $R_0=d_0/2$, $H=(4+d_0)/2$ and $N=4s$.
+A \emph{data law} has mass $1/N$ in each of the following four slots
+for each $u_i\in[0,d_0]$, counting multiplicities:
+\begin{equation}\label{slots}
+     4+u_i,\qquad d_0-u_i,\qquad
+     R_0+\sqrt{u_i/1000},\qquad R_0-\sqrt{u_i/1000}.
+\end{equation}
+We allow zero here for taking limits. Only strictly positive slots
+will be used to build hosts.
+
+The first two slots cancel in every odd moment about $H$. The last
+two contribute, before division by $N$, a polynomial in $u_i$ of
+degree $j$ to the moment of order $2j+1$. Its leading coefficient is
+$2(2j+1)(R_0-H)/1000^j\ne0$. Thus for $j=1,\ldots,s$ the moments
+successively recover $\sum_i u_i^j$, starting with $\sum_i 1=s$.
+Newton's identities recover $e(u)$. Apply the same rational polynomial
+formulas to an arbitrary law and write $z=(z_1,\ldots,z_s)$ for
+the result.
+
+Let $P_z$ be the monic polynomial formed by expressing the coefficients of
+\[
+ \prod_{i=1}^s(t-4-u_i)(t-d_0+u_i)
+                   \big((t-R_0)^2-u_i/1000\big)
+\]
+in elementary symmetric coordinates and substituting $z$. Its $N$
+complex roots, counted with multiplicity, have normalized power sums
+$\rho_j(z)$, polynomial by Newton's identities. Define
+\begin{equation}\label{defect}
+ \Delta(\mu)=\sum_{j=1}^{2N}(m_j-\rho_j(z))^2,\qquad
+ D_*(a,\mu)=\Delta(\mu)+P_z(a)^2 .
+\end{equation}
+Both tests vanish for a data law and any of its slots $a$.
+
+\begin{lemma}[Stability]\label{stable}
+Let $I=[1/6,1/3]$. There are effective rational $c_0,c_1>0$, an
+integer $k\ge1$ and an effective bound $M_0$, depending only on $s$,
+with the following properties for every finitely supported probability
+law $\mu$ on $[0,\infty)$.
+\begin{enumerate}
+\item $D_*(a,\mu)\ge c_0$ for $a\in I$.
+\item If $0<\eps\le1$ and $\Delta(\mu)\le c_1\eps^k$, then
+$m_j\le M_0$ for $j\le2N$, $|z_s|\le1/2$ and some
+$u\in[0,d_0]^s$ satisfies
+\[
+ \norm{z-e(u)}_\infty\le\eps,\qquad
+ \mu\{t:|t-4-u_i|\le\eps\}\ge1/(2N)\quad (1\le i\le s).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Consider a sequence with $\Delta\to0$. We first bound the roots of
+$P_z$. Otherwise pass to a subsequence on which their maximum modulus
+$B$ tends to infinity. Divide the roots and the sampled variable by $B$.
+The first moment of the rescaled variable tends to zero since $\rho_1$
+is constant. Its $2N$-th moment stays bounded since all rescaled roots
+have modulus at most one. Interpolation of moments for a nonnegative
+variable now sends moments $1$ through $N$ to zero. The corresponding
+root power sums tend to zero by \eqref{defect}. Newton's identities
+force the rescaled polynomials to converge to $t^N$, contrary to a
+root of modulus one.
+
+It follows that the unscaled moments through $2N$ and hence $z$ are
+bounded along the sequence. Pass to limits of these quantities and
+of the roots. For any real polynomial of degree at most $2N$, its
+average on the limiting roots equals the limit of its expectations.
+A nonreal conjugate pair is impossible. Interpolate on the distinct
+roots a polynomial of degree below $N$ taking the values $i,-i$
+on the pair and zero elsewhere. The polynomial is real by conjugation
+and uniqueness, yet its square has negative average. A negative real
+root is excluded by testing $t$ times the square of an interpolant
+isolating that root.
+
+Take as parameters the roots of the monic polynomial with the limiting
+elementary coordinates $z$. The factorization defining $P_z$ holds
+over $\mathbb C$. The slots $4+u_i$ force real $u_i$, the last two
+slots force $u_i\ge0$, and $d_0-u_i\ge0$. Thus all limiting roots are
+as in \eqref{slots}. They avoid $I$, which proves the first bound
+by contradiction. We also obtain uniform bounds for the moments and
+$|z_s|\le1/2$ at sufficiently small defect since $d_0^s<1/2$.
+
+For fixed $\eps>0$ impose two more requirements:
+\begin{enumerate}
+\item[(a)] Some $u\in[0,d_0]^s$ approximates $z$ as stated and its
+$N$ slots can be matched to the roots of $P_z$ within $\eps/2$.
+\item[(b)] For every complex root $w$ of $P_z$, the closed disk
+of radius $\eps/2$ about $w$ has $\mu$-mass at least $1/(2N)$.
+\end{enumerate}
+The preceding subsequence argument gives (a) for small enough
+defect. If (b) fails along a sequence with defect tending to zero,
+choose one offending root each time. Preserve its disk mass and the
+first $2N$ moments by replacing the law by one on at most $2N+2$
+atoms. This is Carath\'eodory's theorem applied to the moment
+coordinates and one indicator. The roots are unchanged.
+
+Pass to a subsequence on which the offending roots converge and all
+atom weights and positions converge, allowing positions to tend to
+infinity. Escaping atoms contribute nothing to moments below $2N$
+by the top moment bound. The finite limiting atoms thus form a
+probability law. This law is supported on the limiting roots, since
+the expectation of the square of the limiting monic polynomial tends
+to zero and the summands are nonnegative. Interpolating on the
+distinct roots determines each mass as its multiplicity divided by
+$N$. The atoms converging to the offending root's limit therefore have
+total limiting mass at least $1/N$, a contradiction. Together (a)
+and (b) give the claimed interval masses.
+
+For clarity, the uniform power in the assertion is effective. Moment
+conditions alone require at most $2N+1$ atoms, and failure of (b)
+requires at most $2N+2$ as above. All tests on these finite tuples
+are first-order over the reals. Split complex roots into real and
+imaginary parts and encode the multiset by equality of polynomial
+coefficients. The disk indicator takes values zero or one according
+to a polynomial inequality. Real quantifier elimination \cite{tarski}
+therefore lets us find rational fixed bounds by search. It also
+expresses existence of a failure of (a) or (b) with $\Delta\le y$
+by finitely many polynomial sign tests in $(\eps,y)$.
+
+In each nonzero test polynomial take the coefficient of the lowest
+power of $y$ present. For all sufficiently small $\eps>0$ its absolute
+value is at least a positive constant times a power of $\eps$, and
+the other coefficients remain bounded. Hence for sufficiently large
+$k$ and sufficiently small $c_1>0$ all signs on $0<y\le c_1\eps^k$
+agree with their signs for $y$ tending to zero from above at that
+$\eps$. Failure there was excluded for each fixed tolerance. Larger
+tolerances up to one follow by monotonicity after decreasing $c_1$.
+Searching for an integer $k$ and rational $c_1$ by the same decision
+procedure terminates.
+\end{proof}
+
+\section{Local tests along a path}\label{walk}
+At $x$ reached from $y$, call $a=d_y/d_x$ the incoming ratio. A
+fresh neighbour has ratio $t$ with law $\mu_x$. We want a move with
+\[
+           a=\frac1{4+1/n},\qquad t=4+\frac1{n-1}\qquad(n\ge2).
+\]
+The denominators are related by the polynomial equation $q(a,t)=0$,
+where
+\[
+ q(a,t)=(5a-1)(t-4)-(1-4a),\qquad
+ \phi(t)=(t-7/2)(11/2-t).
+\]
+Define three further tests, writing $\mu$ for the law at the current
+vertex:
+\begin{align*}
+ S(a,\mu)&=\left(\int\phi(t)\,d\mu(t)\right)^2+
+       \int(t-a)^2 q(a,t)^2q(t,a)^2\,d\mu(t),\\
+ T(a)&=(5a-1)^2,\\
+ U(a,\mu)&=(m_1-2)^2+(a-1)^2\big(a-(m_2-m_1)\big)^2 .
+\end{align*}
+For the desired move give the two ratios probabilities making the
+mean of $\phi$ zero. This is possible since $\phi(a)<0<\phi(t)$.
+The factor $q(t,a)$ lets $S$ vanish also for arrival from the other
+direction. At the end of the path $T$ vanishes for the sole ratio $1/5$.
+For a law on $1,z'$ with $z'>2$ and mean two, $m_2-m_1=z'$,
+so $U$ vanishes at both ratios. Such vertices will receive the three
+small slots of each quartet.
+
+Define two nonnegative polynomials in the moments by
+\begin{equation}\label{cost}
+ \begin{split}
+ P(\mu)&=\int D_*(a,\mu) S(a,\mu)T(a)U(a,\mu)\,d\mu(a),\\
+ V(\mu)&=\big(\det [m_{i+j}]_{0\le i,j\le2}\big)^2 .
+ \end{split}
+\end{equation}
+Write $\err=\int P(\mu_x)\,d\nu(x)$. The matrix in $V$ is the Gram
+matrix of $1,t,t^2$ in $L^2(\mu)$. Thus $V>0$ exactly when at least
+three distinct ratios occur. We will multiply the output by $V$ and
+test $\Delta$ separately wherever we read it. The product in $P$
+alone need not force a single choice of model at a vertex.
+
+\topic{Paths with small errors}
+Fix $0<\eta\le1/100$ and let $J=[13/4,23/4]$. Consider states $(x,a)$
+with $a\in I$ in the support of $\mu_x$, with mass
+$\omega(x,a)=\nu_x\mu_x(\{a\})$. A state is terminal if
+$|5a-1|\le\eta$. Among other states call it good if
+$S(a,\mu_x)\le\eta^2/100$, and bad otherwise. From a good state allow
+a step to $(y,1/t)$ when $p_{xy}>0$, $t=d_y/d_x\in J$ and
+$|q(a,t)|\le\eta$. Then $1/t\in I$.
+
+\begin{lemma}\label{propagate}
+If $8\cdot3^{1-E}\le1/2$, the set $B$ of states from which no allowed
+path reaches a terminal, including paths of length zero, satisfies
+\[
+               \omega(B)\le 2 C_1\eta^{-4}\err
+\]
+for an effective constant $C_1$ depending only on $s$.
+\end{lemma}
+\begin{proof}
+For $a\in I$, $D_*\ge c_0$ by Lemma~\ref{stable} and $U\ge1/16$.
+Indeed if $|m_1-2|<1/4$ then $m_2-m_1\ge m_1(m_1-1)\ge21/16$.
+Thus the bad states have mass at most $C_1\eta^{-4}\err$ with
+$C_1=1600/c_0$.
+
+At a good state $\phi\le1$ everywhere and $\phi\le-9/16$ outside $J$,
+so $|\int\phi\,d\mu_x|\le\eta/10$ forces $\mu_x(J)\ge1/4$.
+On $I\times J$ both $|t-a|$ and $|q(t,a)|$ are at least one.
+The integral in $S$ excludes at most $1/100$ of the mass there
+for violating $|q(a,t)|\le\eta$. The allowed moves therefore have
+probability at least $1/8$.
+
+Every allowed move from a good state in $B$ leads back into $B$.
+Sum their probabilities against $\omega$. At a given $x$ the incoming
+probabilities sum to at most one, even if many incoming states use
+the same outgoing edge. Consequently
+\[
+ \tfrac18\omega(B\cap\{\text{good}\})
+ \le\sum_{\substack{x,y:\,p_{xy}>0,\ t=d_y/d_x\in J\\ (y,1/t)\in B}}
+              \nu_xp_{xy}
+ \le 3^{1-E}\omega(B)
+\]
+by \eqref{reverse}. Adding the bad mass and absorbing proves the claim.
+\end{proof}
+
+\begin{lemma}[Reading an integer]\label{integer}
+Let $0<\delta\le1/2$, $\delta/2\le u\le d_0$ and
+$0<\eta\le\delta^2/1000$. Suppose an edge of ratio $4+v_0$ with
+$|v_0-u|\le\eta$ leads to a state outside $B$. Then
+$|u-1/n|\le 5000\eta/\delta^3$ for some positive integer $n$.
+\end{lemma}
+\begin{proof}
+Follow an allowed path to a terminal. Degrees strictly increase on each
+step, so even the underlying directed graph of moves has no cycle.
+Write $a=1/(4+v)$ at each state and $4+v'$ for the next ratio. Then
+\[
+              |(1-v)v'-v|=(4+v)|q(a,4+v')|\le6\eta .
+\]
+Initially $v_0\ge\delta/4$. At a move with $v\ge\delta/4$ one has
+$v<1$, since $v'\ge-3/4$ would otherwise make the left side at least
+one. Thus $v'\ge v-6\eta\ge v/2$ and
+\[
+       |1/v'-1/v+1|\le 6\eta/(vv')\le200\eta/\delta^2 .
+\]
+In particular the reciprocal decreases by at least $1/2$, proving
+inductively that $v$ never decreases and that there are at most
+$8/\delta$ moves. The last value satisfies $|1-v|\le6\eta$ by the
+terminal test, giving $|1/v-1|\le12\eta$. If there are $n-1$ moves,
+telescoping bounds $|1/v_0-n|$ by $1600\eta/\delta^3+12\eta$.
+Multiply by $v_0/n\le1$ and include the initial error.
+\end{proof}
+
+\section{One polynomial for all path lengths}\label{sum}
+Choose $h,b$ as in Lemma~\ref{arith} and $k,c_1$ as in
+Lemma~\ref{stable}. Put
+\[
+     A_0=sb+5,\qquad \ell>\max(4A_0,kA_0)\ \text{even},\qquad
+     Y=z_s^\ell h(z).
+\]
+For rational constants $K,K'>0$ to be chosen, define the vector
+\begin{equation}\label{stat}
+ F=K\err\one+
+     \int V\big[K'\Delta(1+\norm{Y}^2)\one+Y\big]\,d\nu .
+\end{equation}
+All local quantities here use $\mu_x$. We fix $E$ large enough for
+Lemma~\ref{propagate} and the weighted degrees of the moment polynomials
+in \eqref{stat}. By Lemma~\ref{tree}, $F=A\,t_\TT$ for the list of all
+trees of size $E$ and diameter at most four, up to isomorphism. We
+can take degree bounds before specializing the program parameter or
+any scalar constants, so $E$ and the list depend only on $r$.
+
+\begin{lemma}\label{upper}
+One can compute $K,K'$ so that $F\in C$ on every finite weighted
+host and $F\ne0$ implies $F\in\operatorname{int} C$.
+\end{lemma}
+\begin{proof}
+Fix $\lambda\in\Lambda$. The constants below are uniform in $\lambda$.
+If $\Delta\ge c_1$ take $K'\ge1/c_1$ to cover any negative pairing
+with $Y$, since $|\lambda\cdot Y|\le\norm{Y}$. When $\Delta<c_1$,
+Lemma~\ref{stable} bounds $|z_s|$ by $1/2$ and supplies effective
+bounds on all moments needed for $V,z$. Take a rational $M\ge1$
+bounding $V$ and $\norm{h(z)}_\infty$ there. If $z_s=0$ there is
+no contribution from $Y$. Otherwise split this region into bands
+\[
+ \delta<|z_s|\le2\delta,\qquad \delta=2^{-j},\quad j\ge1,
+ \qquad \eta=c\delta^{A_0}.
+\]
+Here $c>0$ is a sufficiently small rational. We give its requirements
+below. If $\Delta>c_1\eta^k$, it suffices to take
+$K'c_1 c^k\ge M2^\ell$, since $\ell>kA_0$.
+
+In the remaining region $\Delta\le c_1\eta^k$ apply
+Lemma~\ref{stable} at tolerance $\eta$. Take $c\le1/1000$.
+We have $\prod_i u_i\ge\delta-\eta\ge\delta/2$ and hence every
+$u_i\ge\delta/2$. For each $i$ an outgoing mass of at least $1/(2N)$
+has ratios within $\eta$ of $4+u_i$, all in $J$.
+
+Suppose that for each $i$ at least one such edge reverses to a state
+outside $B$. Lemma~\ref{integer} gives reciprocals $w_i$ with
+$\norm{u-w}_\infty\le5000\eta/\delta^3$. They need not be distinct.
+Choose $c$ small enough that $5000\eta/\delta^3\le\delta/4$. Then
+$w_i\ge\delta/4$, and \eqref{margin} gives
+$\lambda\cdot h(e(w))\ge(\delta/4)^{sb}$. On $[0,1]^s$ for $u,w$
+and a box containing $z,e(u),e(w)$, bound the first derivatives of
+$e,h$ by summing absolute monomial bounds. This gives an effective
+$L_0\ge1$ such that
+\[
+ \norm{h(z)-h(e(w))}_\infty\le L_0(\eta+5000\eta/\delta^3).
+\]
+Requiring $5001 L_0 c\le 4^{-sb}/2$ makes this at most half the
+margin in every band. Thus $\lambda\cdot h(z)>0$.
+
+It follows that at any vertex in this region with negative pairing,
+at least $1/(2N)$ of its outgoing probability goes along edges in $J$
+whose reversals belong to $B$. This conclusion uses just one failed
+interval, so overlapping intervals cause no loss. By \eqref{reverse}
+and Lemma~\ref{propagate} the $\nu$-mass of these vertices is at most
+$2N3^{1-E}\omega(B)\le4NC_1\eta^{-4}\err$. The total negative
+contribution is therefore bounded in magnitude by
+\[
+     4NC_1 M^2 2^\ell c^{-4}\err
+                   \sum_{j\ge1}2^{-j(\ell-4A_0)} .
+\]
+Take $K$ larger than the rational coefficient of $\err$ in this bound.
+All choices use only the supplied polynomials and fixed constants.
+Duality for closed convex cones now gives $F\in C$.
+
+For strictness, increase both $K,K'$ by one. This adds a positive
+multiple of $\one$ whenever $\err>0$ or $\int V\Delta\,d\nu>0$,
+putting $F$ in the interior since $C$ contains the orthant. Otherwise
+every state of positive mass avoids $B$ for each tolerance, and
+$\Delta=0$ wherever $V>0$ on the nonisolated part. The strict margin
+above applies at every such vertex with $z_s\ne0$. If there is none
+then $F=0$. Otherwise every nonzero dual functional is strictly
+positive on $F$, which suffices by the supporting hyperplane theorem.
+When $\Lambda$ is empty the conclusion is automatic.
+\end{proof}
+
+\section{Building hosts for the listed vectors}\label{hosts}
+For $v\in L$ choose the tuple in Lemma~\ref{arith} with
+$u_i=1/n_i$ and $n_i>40$. We prescribe a finite weighted host by
+degree ratios and transition probabilities. Give one vertex $x$ the
+data law, using a separate neighbour for each slot and probability
+$1/N$ per neighbour. For each large slot continue along a path with
+successive forward ratios
+\[
+                 4+1/n_i,\quad 4+1/(n_i-1),\quad\ldots,\quad 5.
+\]
+At intermediate vertices balance $\phi$ as in Section~\ref{walk},
+and at the endpoint move back with probability one. Each other slot
+has ratio $r'\in(0,1/2)$. Its neighbour moves back with probability
+$1/(z'-1)$, where $z'=1/r'>2$, and otherwise stays put. This gives
+the law of mean two used in $U$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[line width=.85pt] (0,0)--(2.35,0)--(5.05,0)--(5.65,0);
+\draw[line width=.85pt,densely dotted] (5.65,0)--(6.95,0);
+\draw[line width=.85pt] (6.95,0)--(7.55,0)--(9.55,0)--(11.55,0);
+\foreach \x in {2.35,5.05,7.55,9.55}
+  \fill (\x,0) circle (2.25pt);
+\draw[line width=.8pt,fill=white] (11.55,0) circle (3pt);
+\fill (0,0) circle (3pt);
+\node[above=3pt] at (0,0) {$x$};
+\node[above=3pt] at (1.175,0) {$4+1/n$};
+\node[above=3pt] at (3.70,0) {$4+1/(n-1)$};
+\node[above=3pt] at (8.55,0) {$4+1/2$};
+\node[above=3pt] at (10.55,0) {$5$};
+\foreach \x/\lab in {2.35/n,5.05/{n-1},7.55/3,9.55/2,11.55/1}
+  \node[below=3pt] at (\x,0) {$\lab$};
+\foreach \x in {-0.75,0,0.75}{
+ \draw[line width=.5pt] (0,0)--(\x,-1.06);
+ \fill (\x,-1.06) circle (1.9pt);
+ \draw[line width=.5pt] (\x,-1.06) .. controls +(-.47,-.62) and +(.47,-.62) .. (\x,-1.06);
+}
+\node[right,anchor=west,font=\small] at (1.08,-1.27)
+ {Three small slots\quad $\cdot$\quad return to $x$ or stay};
+\node[anchor=east,font=\small] at (11.95,-1.27) {Terminal};
+\draw[thin] (11.55,-.69)--(11.55,-.97);
+\end{tikzpicture}
+\caption{One quartet at the data vertex. Above the path are forward
+degree ratios. Below each vertex is the reciprocal of the preceding
+ratio minus four, computed as $1/(t-4)$. Loops represent diagonal
+weights before passage to a simple bipartite host.}
+\label{fig:path}
+\end{figure}
+
+Ignoring loops, the support is a tree. Assign relative degrees $d_x$
+recursively along its edges, then assign positive masses recursively
+by $\pi_x d_xp_{xy}=\pi_y d_yp_{yx}$ and normalize their sum to one.
+Scale all degrees by a common positive constant small enough that
+$W_{xy}=d_xp_{xy}/\pi_y\le1$. This matrix is symmetric, has exactly
+the assigned degrees, and realizes the prescribed walk.
+
+Every arrival makes one of the factors of $P$ vanish. Away from $x$
+at most two ratios occur, so $V=0$. At $x$ at least three distinct
+ratios occur, $\Delta=0$, and $z_s=\prod_i u_i>0$. Hence \eqref{stat}
+equals a strictly positive multiple of $\one+c_v v$.
+
+\begin{lemma}\label{lift}
+For a finite weighted host with rational masses and weights there is
+a finite simple bipartite graph $G$ satisfying
+$t(T,G)=2^{-|E(T)|}t(T,W)$ for every tree $T$.
+\end{lemma}
+\begin{proof}
+Take two sides of size $m$ each. On each side put $m\pi_x$ vertices
+of type $x$. Split each type into $q$ equal classes, where $q$ is a
+common denominator for the weights and $m$ clears all the needed
+denominators. Between type $x$ on the left and type $y$ on the right,
+join classes completely if the right index minus the left index
+modulo $q$ belongs to $\{0,\ldots,qW_{xy}-1\}$, empty for weight
+zero. From either side every vertex of type $x$ has exactly
+$m\pi_yW_{xy}$ neighbours of type $y$. Hence a uniform new vertex
+has probability $\pi_y W_{xy}/2$ of being such a neighbour.
+Root $T$ arbitrarily and expose children after parents. For each
+type assignment this gives one factor $1/2$ per edge in addition
+to its weighted density contribution. Sum over assignments.
+\end{proof}
+
+Approximate the masses and symmetric weights by rationals in their
+respective simplex and cube. Tree densities are polynomials in this
+finite data. Lemma~\ref{lift} and the common edge count therefore put
+the weighted output in the closed cone of bipartite outputs. For each
+cleared generator $v$ we included every $jv$, $j\ge1$, in $L$.
+The cone thus contains $\one/(j c_{jv})+v$ for every $j$, and by
+closure contains $v$. This proves \eqref{closed} in the case where
+$D$ includes the coordinate vectors, by Lemma~\ref{upper}.
+
+\section{Closure, rational rays and effectiveness}\label{finish}
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+Still in the case with the coordinate vectors, let $S$ be the finite
+conic hull of bipartite outputs. We have $\cl S=C$ and all nonzero
+outputs on arbitrary hosts are interior by Lemma~\ref{upper}.
+For any interior point, place a small full-dimensional simplex in
+$C$ with that point strictly inside. Approximate the vertices by
+points of $S$. Small perturbations preserve strict containment, so
+the point belongs to $S$. Adding a point of $C$ to an interior
+point stays in the interior, giving \eqref{finite} for both host classes.
+
+For general $D$, let $k'=\dim C$. If $k'=0$ take the zero map.
+Otherwise wait for $k'$ independent listed vectors and put them in
+the columns of $B$. They span $C$ linearly. Take a rational left
+inverse $J_B$ and enumerate $(J_B v,0)\in\Q^r$ for $v\in D$, padding
+with $r-k'$ zeros. Add all $r$ coordinate vectors. The resulting
+closed cone is
+\[
+        \{a\in\R^{k'}:Ba\in C\}\ \times\ \R_{\ge0}^{\,r-k'} .
+\]
+Indeed the first $k'$ coordinate vectors were already represented
+and $B$ is an isomorphism onto the span. Apply the construction in
+dimension $r$ and postcompose with $(a,b')\mapsto Ba$. This maps the
+interior onto $\ri C$ and proves both cone identities with the very
+same tree list. Conversely any rational matrix yields a c.e.\ list
+of rational outputs by enumerating finite hosts.
+
+All trees have $E+1$ vertices, so passing to counts rescales each
+vector by $|V(G)|^{E+1}$. For a rational nonzero point of $\ri C$,
+\eqref{finite} writes it as a nonnegative real combination of finitely
+many rational bipartite count vectors after applying $A$. The
+coefficients may be chosen rational, by solving the rational linear
+system on the positive support and approximating its free parameters.
+Clear denominators and take that many disjoint copies of each host.
+Counts add because every pattern is connected. This gives the claimed
+single bipartite host on the ray.
+\end{proof}
+
+\topic{Why the dimension matters}
+There is no uniform procedure from an arbitrary enumerator alone for
+\eqref{closed}. For distinct trees in our list, the density functions
+are linearly independent. To see this, use hosts on $E+1$ labelled
+vertices and represent counts as multilinear polynomials in Boolean
+edge variables, reducing powers by idempotence. The monomial of a
+labelled spanning copy of a given tree can arise only from a
+surjection onto all vertices, hence from an isomorphism. Its
+coefficient is positive for that tree and zero for every other.
+Multilinear polynomials are determined on the Boolean cube, proving
+independence. Even restricting hosts to bipartite graphs preserves
+independence by Lemma~\ref{lift}. Thus the zero cone forces $A=0$.
+An enumerator printing a single nonzero vector only upon halting
+would turn a uniform procedure into a halting test. This is the
+same obstruction as for the full-span source cones in \cite{images}.
+
+\begin{thebibliography}{9}\small
+\bibitem{queries} R. Chen.
+\href{https://arxiv.org/abs/2612.24918v1}{Undecidability of bag query containment and unconditional linear information inequalities}.
+arXiv:2612.24918v1 (2026).
+\bibitem{images} R. Chen.
+\href{https://arxiv.org/abs/2612.24922v1}{Universal linear images of entropy and rank cones}.
+arXiv:2612.24922v1 (2026).
+\bibitem{bip} M. Grenfell.
+\href{https://github.com/macklpgr/density-comparisons/releases/tag/v1.0.0}{Multiplicative comparisons of bipartite graph densities}.
+Preprint, version 1.0.0 (2026).
+\bibitem{hn} H. Hatami and S. Norine.
+\href{https://arxiv.org/abs/1005.2382v3}{Undecidability of linear inequalities in graph homomorphism densities}.
+arXiv:1005.2382v3 (2010).
+\bibitem{kr} S. Kopparty and B. Rossman.
+\href{https://arxiv.org/abs/1004.2485v1}{The homomorphism domination exponent}.
+arXiv:1004.2485v1 (2010).
+\bibitem{mat} Yu. V. Matiyasevich.
+\href{https://doi.org/10.1070/IM1971v005n01ABEH001004}{Diophantine representation of enumerable predicates}.
+\emph{Math. USSR-Izv.} \textbf{5} (1971), 1--28.
+\bibitem{tarski} A. Tarski.
+\href{https://doi.org/10.2307/jj.8501420}{\emph{A Decision Method for Elementary Algebra and Geometry}}.
+University of California Press, 1951.
+\end{thebibliography}
+
+\medskip\noindent{\small\textbf{Provenance and checks.}
+This paper was developed and written with OpenAI Codex under Mack
+Grenfell's direction. The idea of a reciprocal countdown along
+increasing degrees arose in earlier work within the same project.
+The accompanying exact computations test finite instances of the
+identities used here. They do not verify the general proof. There has
+been no human mathematical review or peer review.}
+\end{document}
