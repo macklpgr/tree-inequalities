@@ -1,0 +1,78 @@
+Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Checking supplement/Paths.lean
+'TreeInequalities.Countdown.accuracy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeInequalities.read_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking supplement/Hosts.lean
+'TreeInequalities.Host.reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeInequalities.Host.U_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeInequalities.Host.allowed_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking supplement/Propagation.lean
+'TreeInequalities.Host.read_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeInequalities.Host.flow_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeInequalities.Host.propagation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking supplement/Reading.lean
+'TreeInequalities.Host.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeInequalities.Host.missed_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Canopy.lean
+'TreeInequalities.Host.variable_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Margin.lean
+'TreeInequalities.Host.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Discrepancy.lean
+'TreeInequalities.Host.barrier_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Isolation.lean
+'TreeInequalities.Host.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/SlotMass.lean
+'TreeInequalities.Host.slot_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking supplement/DoubleStars.lean
+'TreeInequalities.Small.Graph.hom_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeInequalities.Small.complete_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking supplement/Centres.lean
+'TreeInequalities.Small.Graph.ShortTree.centre' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking supplement/Size.lean
+'TreeInequalities.Small.Graph.ShortTree.dart_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking supplement/Criterion.lean
+'TreeInequalities.Small.Form.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeInequalities.Small.Form.twice_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeInequalities.Small.Form.complete_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeInequalities.Small.Form.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking supplement/Trees.lean
+'TreeInequalities.Small.Graph.ShortTree.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeInequalities.Small.singleton_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeInequalities.Small.small_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Crown.lean
+'TreeInequalities.Crown.diameter' depends on axioms: [propext]
+'TreeInequalities.Crown.bridges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeInequalities.Crown.darts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeInequalities.Crown.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Moments.lean
+'TreeInequalities.Small.Graph.uniform_radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeInequalities.Crown.monomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Expansion.lean
+'TreeInequalities.Site.Form.compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Payment.lean
+Checking extension/Interior.lean
+'TreeInequalities.Host.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeInequalities.Host.strict_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Tests.lean
+'TreeInequalities.Site.charge_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Statistic.lean
+'TreeInequalities.Site.Decoder.matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Model.lean
+Checking extension/Assembly.lean
+'TreeInequalities.Site.Decoder.Approximation.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeInequalities.Site.Decoder.Approximation.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeInequalities.Site.Decoder.Approximation.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeInequalities.Site.Decoder.tree_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Duality.lean
+'TreeInequalities.Site.Decoder.cone_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeInequalities.Site.Decoder.tree_cone_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Calibration.lean
+'TreeInequalities.Budget.calibrate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeInequalities.Site.Decoder.RealApprox.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeInequalities.Site.Decoder.upper_construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking extension/Defect.lean
+'TreeInequalities.Site.residual_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeInequalities.Site.residual_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeInequalities.Site.Decoder.weights_of_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeInequalities.Site.Decoder.paper_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeInequalities.Host.residual_mass' depends on axioms: [propext, Classical.choice, Quot.sound]

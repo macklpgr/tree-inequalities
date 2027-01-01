@@ -20,7 +20,13 @@ Rebuild from the repository root with `cd paper && tectonic main.tex`.
 
 ## Additional Lean checks
 
-Lean proves the small-diameter classification, the polynomial criterion and the path estimates including the improved error bound. Root isolation, decoder stability, the cone construction and undecidability remain outside the formalization. [Statements and replay](lean/supplement/README.md) · [Axiom report](lean/supplement/audit.txt)
+Lean proves the small-diameter classification, the polynomial criterion and the path estimates including the improved error bound. The later proof below covers isolation and stability estimates and one direction of the cone construction. [Statements and replay](lean/supplement/README.md) · [Axiom report](lean/supplement/audit.txt)
+
+## Further Lean results
+
+Given the arithmetic margin, real-slot approximation and polynomial weight bounds, Lean constructs a rational matrix on trees of diameter at most four and proves the upper cone inclusion, with interior membership for nonzero outputs. The assumptions alone give no concrete decoder or nonzero witness. Reverse inclusion and undecidability remain outside Lean.
+
+[Proof guide and replay](lean/extension/README.md) · [Axiom report](lean/extension/audit.txt)
 
 ## Provenance
 
