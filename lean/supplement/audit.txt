@@ -1,0 +1,40 @@
+Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+
+Checking Paths.lean
+'TreeInequalities.Countdown.accuracy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeInequalities.read_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Hosts.lean
+'TreeInequalities.Host.reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeInequalities.Host.U_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeInequalities.Host.allowed_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Propagation.lean
+'TreeInequalities.Host.read_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeInequalities.Host.flow_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeInequalities.Host.propagation' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Reading.lean
+'TreeInequalities.Host.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeInequalities.Host.missed_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking DoubleStars.lean
+'TreeInequalities.Small.Graph.hom_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeInequalities.Small.complete_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Centres.lean
+'TreeInequalities.Small.Graph.ShortTree.centre' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Size.lean
+'TreeInequalities.Small.Graph.ShortTree.dart_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Criterion.lean
+'TreeInequalities.Small.Form.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeInequalities.Small.Form.twice_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeInequalities.Small.Form.complete_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeInequalities.Small.Form.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Trees.lean
+'TreeInequalities.Small.Graph.ShortTree.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeInequalities.Small.singleton_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeInequalities.Small.small_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
